@@ -44,9 +44,10 @@ public class LibraryEndpoint {
     public GetBookResponse getBook(@RequestPayload GetBookRequest request) {
         GetBookResponse response = new GetBookResponse();
         BookPersistent stored = libraryService.getBook(request.getBookId());
-        if (stored != null) {
-            response.setBook(toSoapBook(stored));
+        if (stored == null) {
+            throw new IllegalArgumentException("ERROR: Book not found: " + request.getBookId());
         }
+        response.setBook(toSoapBook(stored));
         return response;
     }
 
@@ -99,9 +100,10 @@ public class LibraryEndpoint {
     public GetAuthorResponse getAuthor(@RequestPayload GetAuthorRequest request) {
         GetAuthorResponse response = new GetAuthorResponse();
         AuthorPersistent stored = libraryService.getAuthor(request.getAuthorId());
-        if (stored != null) {
-            response.setAuthor(toSoapAuthor(stored));
+        if (stored == null) {
+            throw new IllegalArgumentException("ERROR: Author not found: " + request.getAuthorId());
         }
+        response.setAuthor(toSoapAuthor(stored));
         return response;
     }
 

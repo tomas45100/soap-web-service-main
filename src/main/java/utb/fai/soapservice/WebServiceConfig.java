@@ -7,6 +7,8 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.ws.config.annotation.EnableWs;
 import org.springframework.ws.config.annotation.WsConfigurerAdapter;
+import org.springframework.ws.soap.server.endpoint.SoapFaultDefinition;
+import org.springframework.ws.soap.server.endpoint.SoapFaultMappingExceptionResolver;
 import org.springframework.ws.transport.http.MessageDispatcherServlet;
 import org.springframework.ws.wsdl.wsdl11.DefaultWsdl11Definition;
 import org.springframework.xml.xsd.SimpleXsdSchema;
@@ -15,6 +17,16 @@ import org.springframework.xml.xsd.XsdSchema;
 @EnableWs
 @Configuration
 public class WebServiceConfig extends WsConfigurerAdapter {
+	@Bean
+	public SoapFaultMappingExceptionResolver soapFaultMappingExceptionResolver() {
+		SoapFaultMappingExceptionResolver resolver = new SoapFaultMappingExceptionResolver();
+		SoapFaultDefinition defaultFault = new SoapFaultDefinition();
+		defaultFault.setFaultCode(SoapFaultDefinition.CLIENT);
+		resolver.setDefaultFault(defaultFault);
+		resolver.setOrder(-1);
+		return resolver;
+	}
+
 	@Bean
 	public ServletRegistrationBean<MessageDispatcherServlet> messageDispatcherServlet(
 			ApplicationContext applicationContext) {
